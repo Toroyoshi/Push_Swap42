@@ -6,17 +6,16 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:46:25 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/07 21:07:04 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:26:36 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 int	isnumber(int argc, char **argv)
 {
 	int	i;
-	int j;
+	int	j;
 
 	i = 1;
 	while (i < argc)
@@ -31,7 +30,7 @@ int	isnumber(int argc, char **argv)
 			else
 				return (0);
 		}
-		if(argv[i][0] == '\0')
+		if (argv[i][0] == '\0')
 			return (0);
 		i++;
 	}
@@ -40,7 +39,7 @@ int	isnumber(int argc, char **argv)
 
 int	repeated_numbers(int argc, char **argv)
 {
-	int i;
+	int	i;
 	int	j;
 	int	number1;
 	int	number2;
@@ -50,7 +49,7 @@ int	repeated_numbers(int argc, char **argv)
 	{
 		j = 1 + i;
 		number1 = ft_atoi(argv[i]);
-		while(j < argc)
+		while (j < argc)
 		{
 			number2 = ft_atoi(argv[j]);
 			if (number1 == number2)
@@ -62,9 +61,9 @@ int	repeated_numbers(int argc, char **argv)
 	return (1);
 }
 
-t_node *newnode(int content)
+t_node	*newnode(int content)
 {
-	t_node *new;
+	t_node	*new;
 
 	new = malloc(sizeof(t_node));
 	if (!new)
@@ -76,7 +75,7 @@ t_node *newnode(int content)
 
 void	make_list(int argc, char **argv, t_node **stack)
 {
-	int	i;
+	int		i;
 	t_node	*new;
 	t_node	*last;
 
@@ -104,12 +103,21 @@ void	make_list(int argc, char **argv, t_node **stack)
 t_node	*create_stack(int argc, char **argv)
 {
 	t_node	*stack;
+	int		i;
 
+	i = 0;
 	stack = NULL;
-	if (isnumber(argc,argv) == 0)
-		return (NULL);
+	if (isnumber(argc, argv) == 0)
+		i++;
 	if (repeated_numbers(argc, argv) == 0)
+		i++;
+	if (is_int(argc, argv) == 0)
+		i++;
+	if (i > 0)
+	{
+		ft_putstr_fd("Error\n", 2);
 		return (NULL);
+	}
 	make_list(argc, argv, &stack);
 	if (!stack)
 		return (NULL);
