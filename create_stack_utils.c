@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:26:43 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/11 18:27:32 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:51:48 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int	is_int(int argc, char **argv)
 {
 	int	i;
 
-	i = 0;
+	i = 1;
 	while (i < argc)
 	{
 		if (int_range(argv[i]) == 0)

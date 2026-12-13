@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:03:47 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/11 18:28:56 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:03:23 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ void	print_op(int op)
 		ft_putstr_fd("rrr\n", 1);
 }
 
-void	exec_op(int op, t_node **stacka, t_node **stackb)
+void	exec_op(int op, t_node **stacka, t_node **stackb, t_bench *status)
 {
 	if (op == SA)
 		swap(stacka);
@@ -81,4 +81,5 @@ void	exec_op(int op, t_node **stacka, t_node **stackb)
 	else if (op == RRR)
 		rrr(stacka, stackb);
 	print_op(op);
+	status->cont_op[op]++;
 }

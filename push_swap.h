@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:18:20 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/11 17:35:10 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:36:49 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 
 # include "libft/libft.h"
+# include <unistd.h>
 
 typedef struct s_node
 {
@@ -33,8 +34,17 @@ enum	e_op
 	RR,
 	RRA,
 	RRB,
-	RRR
+	RRR,
+	OPS
 };
+
+typedef struct s_bench
+{
+	int		show_bench;
+	double	disorder;
+	int		strategy;
+	int		cont_op[OPS];
+}				t_bench;
 
 void	swap(t_node **stack);
 void	ss(t_node **stack_a, t_node **stack_b);
@@ -43,15 +53,20 @@ void	rotate(t_node **stack);
 void	rr(t_node **stack1, t_node **stack2);
 void	reverse_rotate(t_node **stack);
 void	rrr(t_node **stack1, t_node **stack2);
-void	selection_sort(t_node **stacka, t_node **stackb);
+void	selection_sort(t_node **stacka, t_node **stackb, t_bench *stats);
 double	compute_disorder(t_node **stack);
 t_node	*create_stack(int argc, char **argv);
 void	clearlist(t_node **list);
 int		int_range(const char *nptr);
 int		is_int(int argc, char **argv);
-void	exec_op(int op, t_node **stacka, t_node **stackb);
+void	exec_op(int op, t_node **stacka, t_node **stackb, t_bench *status);
 int		node_min(t_node *stack);
 int		index_min(t_node *stack, int min);
 int		size_list(t_node *stack);
+int		strategy_selector(char	*argv);
+void	use_strategies(int s, t_node **stacka, t_node **stackb, t_bench *a);
+int		is_bench(char *argv);
+int		flags(int argc, char **argv, t_bench *status);
+void	print_bench(t_bench stats);
 
 #endif

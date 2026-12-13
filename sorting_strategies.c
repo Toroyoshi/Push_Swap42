@@ -6,11 +6,32 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:32:31 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/11 18:33:03 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:37:51 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	strategy_selector(char	*argv)
+{
+	if (ft_strncmp("--simple", argv, 9) == 0)
+		return (1);
+	else if (ft_strncmp("--medium", argv, 9) == 0)
+		return (2);
+	else if (ft_strncmp("--complex", argv, 10) == 0)
+		return (3);
+	else if (ft_strncmp("--adaptive", argv, 11) == 0)
+		return (4);
+	return (0);
+}
+
+void	use_strategies(int s, t_node **stacka, t_node **stackb, t_bench *a)
+{
+	if (s == 1)
+		selection_sort(stacka, stackb, a);
+	else
+		selection_sort(stacka, stackb, a);
+}
 
 double	compute_disorder(t_node **stack)
 {

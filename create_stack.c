@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:46:25 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/11 18:26:36 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:01:27 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,6 +120,9 @@ t_node	*create_stack(int argc, char **argv)
 	}
 	make_list(argc, argv, &stack);
 	if (!stack)
+	{
+		ft_putstr_fd("Error\n", 2);
 		return (NULL);
+	}
 	return (stack);
 }
