@@ -104,7 +104,7 @@ void	print_bench(t_bench stats)
 	if (tmp % 100 < 10)
 		ft_putchar_fd('0', 2);
 	ft_putnbr_fd((tmp % 100), 2);
-	ft_putstr_fd("%\n", 2);
+	ft_putstr_fd("%\n", 2); //b.o aqui?
 	print_strategy(stats);
 	print_total(stats);
 	print_ops(stats);

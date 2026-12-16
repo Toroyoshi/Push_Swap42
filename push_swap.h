@@ -21,6 +21,7 @@ typedef struct s_node
 	int				number;
 	struct s_node	*next;
 }				t_node;
+//convinha um content não?
 
 enum	e_op
 {
