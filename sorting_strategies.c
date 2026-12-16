@@ -29,6 +29,8 @@ void	use_strategies(int s, t_node **stacka, t_node **stackb, t_bench *a)
 {
 	if (s == 1)
 		selection_sort(stacka, stackb, a);
+	else if (s == 2)
+        chunk_sort(stacka, stackb, a);
 	else
 		selection_sort(stacka, stackb, a);
 }

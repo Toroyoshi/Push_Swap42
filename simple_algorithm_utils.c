@@ -51,3 +51,25 @@ int	size_list(t_node *stack)
 	}
 	return (i);
 }
+
+void    set_index(t_node *stack)
+{
+    t_node  *current;
+    t_node  *compare;
+    int     rank;
+
+    current = stack;
+    while (current)
+    {
+        rank = 0;
+        compare = stack;
+        while (compare)
+        {
+            if (compare->number < current->number)
+                rank++;
+            compare = compare->next;
+        }
+        current->index = rank;
+        current = current->next;
+    }
+}

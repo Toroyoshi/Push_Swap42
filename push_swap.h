@@ -19,9 +19,9 @@
 typedef struct s_node
 {
 	int				number;
+	int				index;
 	struct s_node	*next;
 }				t_node;
-//convinha um content não?
 
 enum	e_op
 {
@@ -69,5 +69,9 @@ void	use_strategies(int s, t_node **stacka, t_node **stackb, t_bench *a);
 int		is_bench(char *argv);
 int		flags(int argc, char **argv, t_bench *status);
 void	print_bench(t_bench stats);
+void    chunk_sort(t_node **stacka, t_node **stackb, t_bench *stats);
+int     is_sorted(t_node *stack);
+int     ft_sqrt(int n);
+void    set_index(t_node *stack);
 
 #endif

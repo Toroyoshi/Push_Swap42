@@ -1,65 +1,113 @@
-//chunk based algorithm
-
 #include "push_swap.h"
 
-static void push_chunks(t_node **stacka, t_node **stackb)
+static int get_rank(t_node *a, t_node *b, int number)
 {
-    int crange;
-    int size;
-    int pushed;
+    int rank;
 
-    sizes = size_list(stacka);
-    range = ((sizes * ft_sqrt(size)) / 10);
-    if(range < 1)
-        range = 1;
-    pushed = 0;
-    while(a->size > 0)
+    rank = 0;
+    while (a)
     {
-        if (a->number[0] <= pushed)
+        if (a->number < number)
+            rank++;
+        a = a->next;
+    }
+    while (b)
+    {
+        if (b->number < number)
+            rank++;
+        b = b->next;
+    }
+    return (rank);
+}
+
+static void push_chunks(t_node **a, t_node **b, t_bench *stats)
+{
+    int size;
+    int crange;
+    int pushed;
+    int bsize;
+
+    size = size_list(*a);
+    crange = ft_sqrt(size);
+    if (crange < 1)
+        crange = 1;
+    pushed = 0;
+    bsize = 0;
+    while (*a)
+    {
+        if ((*a)->index <= pushed)
         {
-            pb(a, b);
-            if(b->size > 1)
-                rb(b);
+            exec_op(PB, a, b, stats);
             pushed++;
+            bsize++;
+            if (bsize > 1)
+                exec_op(RB, a, b, stats);
         }
-        else if(a->number[0] <= pushed + range)
+        else if ((*a)->index <= pushed + crange)
         {
-            pb(a, b);
+            exec_op(PB, a, b, stats);
             pushed++;
+            bsize++;
         }
         else
-            ra(a);
+            exec_op(RA, a, b, stats);
     }
 }
-static void	return_from_b(t_stack *a, t_stack *b)
-{
-	int	pos;
-	int	i;
 
-	while (b->size > 0)
-	{
-		pos = 0;
-		i = 1;
-		while (i < b->size)
-		{
-			if (b->values[i] > b->values[pos])
-				pos = i;
-			i++;
-		}
-		if (pos <= b->size / 2)
-			while (pos-- > 0)
-				rb(b);
-		else
-			while (pos++ < b->size)
-				rrb(b);
-		pa(a, b);
-	}
+static void return_from_b(t_node **a, t_node **b, t_bench *stats)
+{
+    t_node  *current;
+    int     max;
+    int     pos;
+    int     i;
+    int     size;
+    int     rotations;
+
+    while (*b)
+    {
+        current = *b;
+        max = current->number;
+        pos = 0;
+        i = 0;
+        while (current)
+        {
+            if (current->number > max)
+            {
+                max = current->number;
+                pos = i;
+            }
+            current = current->next;
+            i++;
+        }
+        size = size_list(*b);
+        if (pos <= size / 2)
+        {
+            while (pos > 0)
+            {
+                exec_op(RB, a, b, stats);
+                pos--;
+            }
+        }
+        else
+        {
+            rotations = size - pos;
+            while (rotations > 0)
+            {
+                exec_op(RRB, a, b, stats);
+                rotations--;
+            }
+        }
+        exec_op(PA, a, b, stats);
+    }
 }
 
-void	chunk_sort(t_stack *a, t_stack *b)
+void chunk_sort(t_node **a, t_node **b, t_bench *stats)
 {
-	if (a->size < 2 || is_sorted(a))
-		return ;
-	push_chunks(a, b);
-	return_from_b(a, b);
+    if (!a || !*a || !b || !stats)
+        return ;
+    if (size_list(*a) < 2 || is_sorted(*a))
+        return ;
+    set_index(*a);
+    push_chunks(a, b, stats);
+    return_from_b(a, b, stats);
 }
