@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:23:14 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/12 17:19:13 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:59:57 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,33 +49,6 @@ void	sort_number(t_node **stacka, t_node **stackb, t_bench *stats)
 	if (is_sorted(*stacka) == 1)
 		return ;
 	exec_op(PB, stacka, stackb, stats);
-}
-
-void	sort_three(t_node **stack, t_bench *stats)
-{
-	int	f;
-	int	s;
-	int	t;
-
-	f = (*stack)->number;
-	s = (*stack)->next->number;
-	t = (*stack)->next->next->number;
-	if (f > s && s < t && f < t)
-		exec_op(SA, stack, NULL, stats);
-	else if (f < s && s > t && f < t)
-	{
-		exec_op(RRA, stack, NULL, stats);
-		exec_op(SA, stack, NULL, stats);
-	}
-	else if (f < s && s > t && f > t)
-		exec_op(RRA, stack, NULL, stats);
-	else if (f > s && s < t && f > t)
-		exec_op(RA, stack, NULL, stats);
-	else if (f > s && s > t)
-	{
-		exec_op(SA, stack, NULL, stats);
-		exec_op(RRA, stack, NULL, stats);
-	}
 }
 
 void	selection_sort(t_node **stacka, t_node **stackb, t_bench *stats)

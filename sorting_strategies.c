@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:32:31 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/13 18:37:51 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:17:58 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,14 +25,26 @@ int	strategy_selector(char	*argv)
 	return (0);
 }
 
+void	adaptive_sort(t_node **stacka, t_node **stackb, t_bench *stats)
+{
+	if ((*stats).disorder < 0.2)
+		selection_sort(stacka, stackb, stats);
+	else if ((*stats).disorder >= 0.2 && (*stats).disorder < 0.5)
+		chunk_sort(stacka, stackb, stats);
+	else
+		complex_sort(stacka, stackb, stats);
+}
+
 void	use_strategies(int s, t_node **stacka, t_node **stackb, t_bench *a)
 {
 	if (s == 1)
 		selection_sort(stacka, stackb, a);
 	else if (s == 2)
-        chunk_sort(stacka, stackb, a);
+		chunk_sort(stacka, stackb, a);
+	else if (s == 3)
+		complex_sort(stacka, stackb, a);
 	else
-		selection_sort(stacka, stackb, a);
+		adaptive_sort(stacka, stackb, a);
 }
 
 double	compute_disorder(t_node **stack)
@@ -57,7 +69,7 @@ double	compute_disorder(t_node **stack)
 		}
 		tmp2 = tmp2->next;
 	}
-	if (total_pairs == 0 || mistakes == 0)
+	if (mistakes == 0)
 		return (0);
 	return (mistakes / total_pairs);
 }

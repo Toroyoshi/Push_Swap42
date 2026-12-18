@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:31:13 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/11 18:30:00 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:52:43 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,24 +52,24 @@ int	size_list(t_node *stack)
 	return (i);
 }
 
-void    set_index(t_node *stack)
+void	set_index(t_node *stack)
 {
-    t_node  *current;
-    t_node  *compare;
-    int     rank;
+    t_node	*current;
+    t_node	*compare;
+    int		rank;
 
-    current = stack;
-    while (current)
-    {
-        rank = 0;
-        compare = stack;
-        while (compare)
-        {
-            if (compare->number < current->number)
-                rank++;
-            compare = compare->next;
-        }
-        current->index = rank;
-        current = current->next;
-    }
+	current = stack;
+	while (current)
+	{
+		rank = 0;
+		compare = stack;
+		while (compare)
+		{
+			if (compare->number < current->number)
+				rank++;
+			compare = compare->next;
+		}
+		current->index = rank;
+		current = current->next;
+	}
 }

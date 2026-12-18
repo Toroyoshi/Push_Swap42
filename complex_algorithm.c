@@ -60,9 +60,11 @@ void	complex_sort(t_node **stacka, t_node **stackb, t_bench *stats)
 	if (!stacka || !*stacka)
 		return ;
 	n = size_list(*stacka);
-	if (n <= 5 || is_sorted(*stacka))
+	if (is_sorted(*stacka))
+		return ;
+	if (n <= 5)
 	{
-		selection_sort(stacka, stackb, stats);
+		sort_small_stcack(stacka, stackb, stats, n);
 		return ;
 	}
 	assign_indexes(*stacka);

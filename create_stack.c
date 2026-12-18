@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:46:25 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/13 16:01:27 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:57:36 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,9 +109,9 @@ t_node	*create_stack(int argc, char **argv)
 	stack = NULL;
 	if (isnumber(argc, argv) == 0)
 		i++;
-	if (repeated_numbers(argc, argv) == 0)
-		i++;
 	if (is_int(argc, argv) == 0)
+		i++;
+	if (repeated_numbers(argc, argv) == 0)
 		i++;
 	if (i > 0)
 	{

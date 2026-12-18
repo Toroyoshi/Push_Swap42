@@ -7,7 +7,7 @@ LIBFT = $(LIBFT_DIR)/libft.a
 SRCS = create_stack.c simple_algorithm.c \
 create_stack_utils.c operations1.c simple_algorithm_utils.c \
 operations2.c sorting_strategies.c main.c benchmark.c benchmark_utils.c \
-mid_algorithm.c ft_sqrt.c
+mid_algorithm.c ft_sqrt.c complex_algorithm.c small_stack.c
 OBJS = $(SRCS:.c=.o)
 
 all: makelibft $(NAME)

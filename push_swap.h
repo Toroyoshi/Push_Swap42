@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:18:20 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/13 18:36:49 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:50:53 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,9 +69,14 @@ void	use_strategies(int s, t_node **stacka, t_node **stackb, t_bench *a);
 int		is_bench(char *argv);
 int		flags(int argc, char **argv, t_bench *status);
 void	print_bench(t_bench stats);
-void    chunk_sort(t_node **stacka, t_node **stackb, t_bench *stats);
-int     is_sorted(t_node *stack);
-int     ft_sqrt(int n);
-void    set_index(t_node *stack);
+void	chunk_sort(t_node **stacka, t_node **stackb, t_bench *stats);
+int		is_sorted(t_node *stack);
+int		ft_sqrt(int n);
+void	set_index(t_node *stack);
+void	complex_sort(t_node **stacka, t_node **stackb, t_bench *stats);
+void	sort_three(t_node **stack, t_bench *stats);
+int		index_min(t_node *stack, int min);
+void	sort_number(t_node **stacka, t_node **stackb, t_bench *stats);
+void	sort_small_stcack(t_node **a, t_node **b, t_bench *stats, int n);
 
 #endif

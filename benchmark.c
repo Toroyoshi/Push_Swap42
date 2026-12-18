@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 13:56:01 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/13 18:39:34 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:48:45 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	print_strategy(t_bench stats)
 		ft_putstr_fd("medium / O(n√n)\n", 2);
 	else if (stats.strategy == 3)
 		ft_putstr_fd("complex / O(n log n)\n", 2);
-	else if (stats.strategy == 4)
+	else
 	{
 		ft_putstr_fd("adaptive / ", 2);
 		if (stats.disorder < 0.2)
@@ -95,7 +95,7 @@ void	print_ops(t_bench stats)
 
 void	print_bench(t_bench stats)
 {
-	long	tmp;
+	int	tmp;
 
 	tmp = stats.disorder * 10000;
 	ft_putstr_fd("[bench] disorder:  ", 2);
@@ -104,7 +104,7 @@ void	print_bench(t_bench stats)
 	if (tmp % 100 < 10)
 		ft_putchar_fd('0', 2);
 	ft_putnbr_fd((tmp % 100), 2);
-	ft_putstr_fd("%\n", 2); //b.o aqui?
+	ft_putstr_fd("%\n", 2);
 	print_strategy(stats);
 	print_total(stats);
 	print_ops(stats);

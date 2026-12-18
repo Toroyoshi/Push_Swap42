@@ -6,7 +6,7 @@
 /*   By: viribeir <viribeir@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:35:58 by viribeir          #+#    #+#             */
-/*   Updated: 2026/12/13 18:18:07 by viribeir         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:39:45 by viribeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ int	main(int argc, char **argv)
 		return (0);
 	status = (t_bench){0};
 	i = flags(argc, argv, &status);
-	stackb = NULL;
-	if ((argc - i) < 2)
+	if (i < 0 || (argc - i) < 2)
 		return (0);
+	stackb = NULL;
 	stack = create_stack((argc - i), (argv + i));
 	if (!stack)
 		return (0);

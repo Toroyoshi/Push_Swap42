@@ -1,24 +1,24 @@
 #include "push_swap.h"
 
-static int get_rank(t_node *a, t_node *b, int number)
-{
-    int rank;
+// static int get_rank(t_node *a, t_node *b, int number)
+// {
+//     int rank;
 
-    rank = 0;
-    while (a)
-    {
-        if (a->number < number)
-            rank++;
-        a = a->next;
-    }
-    while (b)
-    {
-        if (b->number < number)
-            rank++;
-        b = b->next;
-    }
-    return (rank);
-}
+//     rank = 0;
+//     while (a)
+//     {
+//         if (a->number < number)
+//             rank++;
+//         a = a->next;
+//     }
+//     while (b)
+//     {
+//         if (b->number < number)
+//             rank++;
+//         b = b->next;
+//     }
+//     return (rank);
+// }
 
 static void push_chunks(t_node **a, t_node **b, t_bench *stats)
 {
@@ -106,7 +106,14 @@ void chunk_sort(t_node **a, t_node **b, t_bench *stats)
     if (!a || !*a || !b || !stats)
         return ;
     if (size_list(*a) < 2 || is_sorted(*a))
+	{
         return ;
+	}
+	if ((size_list(*a)) <= 5)
+	{
+		sort_small_stcack(a, b, stats, size_list(*a));
+		return ;
+	}
     set_index(*a);
     push_chunks(a, b, stats);
     return_from_b(a, b, stats);
